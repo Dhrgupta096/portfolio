@@ -3,824 +3,461 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Dhruv Gupta — Aerospace Engineering Student (DSU). Interactive NACA Wind Tunnel, 3D Orbital Physics, CAD Drafting Sketchpad, and Rocket Trajectory Solvers.">
+    <title>Dhruv Gupta — Aerospace Engineering</title>
+    <meta name="description" content="Dhruv Gupta — B.Tech Aerospace Engineering (1st year), Dayananda Sagar University. Projects, interactive physics labs and contact.">
     <meta name="author" content="Dhruv Gupta">
-    <meta name="keywords" content="Dhruv Gupta, Aerospace Engineering, Dayananda Sagar University, DSU, NACA Airfoil, Wind Tunnel Simulator, Rocket Trajectory, CAD Blueprint, Portfolio">
-    <title>Dhruv Gupta // Aerospace Engineering Portfolio</title>
-    
-    <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://dhrgupta096.github.io/portfolio/">
-    <meta property="og:title" content="Dhruv Gupta // Aerospace Engineering Portfolio">
-    <meta property="og:description" content="Interactive Aerospace Engineering portfolio featuring real-time NACA Airfoil Wind Tunnel simulator, 3D Orbital conflux, and CAD vector drafting board.">
-    <meta property="og:image" content="assets/profile_avatar.png">
-
-    <!-- Twitter -->
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:url" content="https://dhrgupta096.github.io/portfolio/">
-    <meta name="twitter:title" content="Dhruv Gupta // Aerospace Engineering Portfolio">
-    <meta name="twitter:description" content="Interactive Aerospace Engineering portfolio featuring real-time NACA Airfoil Wind Tunnel simulator, 3D Orbital conflux, and CAD vector drafting board.">
-    <meta name="twitter:image" content="assets/profile_avatar.png">
-
-    <!-- Theme Color -->
-    <meta name="theme-color" content="#005bc5">
-    
-    <!-- Favicon -->
+    <meta property="og:title" content="Dhruv Gupta — Aerospace Engineering">
+    <meta property="og:description" content="Aerospace engineering student building simulations: VYOM (ISRO BAH 2nd prize), Mars Atlas, MCVN-1 nozzle and live physics labs.">
+    <meta property="og:image" content="assets/dhruv_photo.jpg">
+    <meta name="theme-color" content="#c60000">
     <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
-    
-    <!-- FontAwesome Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
-    <!-- Stylesheet -->
     <link rel="stylesheet" href="styles.css">
+    <script>
+        document.documentElement.classList.add('js');
+        try { if (sessionStorage.getItem('introSeen') || matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('no-intro'); } catch (e) {}
+    </script>
 </head>
 <body>
 
-    <!-- Custom CAD Drafting Crosshair Cursor -->
-    <div id="cad-cursor">
-        <div class="cursor-cross-h"></div>
-        <div class="cursor-cross-v"></div>
-        <div class="cursor-circle"></div>
-        <span class="cursor-coords">X: 000 // Y: 000</span>
-    </div>
-
-    <!-- Blueprint Margin Guidelines -->
-    <div class="page-guide-line guide-left"></div>
-    <div class="page-guide-line guide-right"></div>
-    
-    <!-- Interactive Background CAD Grid Canvas -->
-    <canvas id="bg-canvas"></canvas>
-
-    <!-- 3D Scroll-Following Drone Canvas -->
-    <div id="uav-flight-layer" aria-hidden="true">
-        <canvas id="uav-drone-canvas"></canvas>
-    </div>
-
-    <!-- Navigation Header -->
-    <header class="header">
-        <div class="nav-container">
-            <a href="#" class="logo">
-                DHRUV<span>.</span>AERO
-            </a>
-            
-            <nav>
-                <ul class="nav-menu" id="nav-menu">
-                    <li><a href="#home" class="nav-link active">Draft</a></li>
-                    <li><a href="#about" class="nav-link">Directives</a></li>
-                    <li><a href="#skills" class="nav-link">Matrix</a></li>
-                    <li><a href="#wind-tunnel" class="nav-link">Wind Tunnel</a></li>
-                    <li><a href="#word-merger" class="nav-link">Orbit</a></li>
-                    <li><a href="#cad-sketchpad" class="nav-link">Sketchpad</a></li>
-                    <li><a href="#projects" class="nav-link">Modules</a></li>
-                    <li><a href="#experience" class="nav-link">Timeline</a></li>
-                    <li><a href="#contact" class="nav-link">Uplink</a></li>
-                </ul>
-            </nav>
-            
-            <div class="mobile-toggle" id="mobile-toggle">
-                <i class="fa-solid fa-bars-staggered"></i>
+    <!-- Intro curtain (skippable, shown once per session) -->
+    <div class="intro" id="intro" aria-hidden="true">
+        <div class="intro__seal">
+            <span class="intro__ring"></span>
+            <div class="intro__badge">
+                <small class="intro__sub">B.Tech Aerospace · DSU</small>
+                <span class="intro__word">DHRUV GUPTA</span>
             </div>
+            <span class="intro__stamp">AERO // 2026</span>
         </div>
+        <button class="intro__skip" id="intro-skip" type="button">Skip intro</button>
+    </div>
+
+    <header class="hdr" id="hdr">
+        <a href="#top" class="hdr__logo" aria-label="Dhruv Gupta — home"><span class="hdr__mark">DHRUV.AERO</span><span>Dhruv Gupta</span></a>
+        <nav class="hdr__nav" id="nav" aria-label="Main">
+            <a href="#story">Story</a>
+            <a href="#work">Work</a>
+            <a href="#labs">Labs</a>
+            <a href="#toolkit">Toolkit</a>
+            <a href="#contact" class="btn btn--red btn--sm">Contact</a>
+        </nav>
+        <button class="hdr__burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav"><span></span><span></span></button>
     </header>
 
-    <div class="container">
-        
-        <!-- Hero Section -->
-        <section id="home" class="hero">
-            <div class="hero-grid">
-                <div class="hero-info">
-                    <div class="hero-tag" style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
-                        <span></span>
-                        <span>STATUS: AEROSPACE ENGINEERING // DSU DEPT. OF AEROSPACE</span>
-                        <span class="telemetry-chip cyan"><i class="fa-solid fa-satellite-dish"></i> ACTIVE TELEMETRY</span>
-                    </div>
-                    <h1 class="hero-name">Dhruv Gupta</h1>
-                    <div class="hero-title">
-                        <span>Fusing physics with&nbsp;</span><span id="typed-text"></span><span class="typed-cursor"></span>
-                    </div>
-                    <p class="hero-desc">
-                        Aerospace Engineering undergraduate at Dayananda Sagar University (DSU). Developing real-time aerodynamic wind tunnels, 3D rocket staging physics simulators, CAD nose cone models, and Runge-Kutta trajectory solvers.
-                    </p>
-                    <div class="hero-actions">
-                        <a href="#wind-tunnel" class="btn btn-primary"><i class="fa-solid fa-wind"></i> Start Wind Tunnel</a>
-                        <a href="#contact" class="btn btn-secondary"><i class="fa-solid fa-pencil"></i> Open Title Block</a>
-                    </div>
+    <main id="top">
+
+        <!-- HERO -->
+        <section class="hero">
+            <div class="hero__top">
+                <div>
+                    <p class="eyebrow">B.Tech Aerospace Engineering · 1st Year · DSU Bengaluru</p>
+                    <h1 class="hero__title">
+                        <span class="hero__line"><span>Dhruv</span></span>
+                        <span class="hero__line"><span>Gupta<em>.</em></span></span>
+                    </h1>
                 </div>
-                
-                <div class="hero-visual">
-                    <div class="cad-wire-ring"></div>
-                    <div class="cad-reticle"></div>
-                    <div class="avatar-container">
-                        <img src="assets/profile_avatar.png" alt="Dhruv Gupta Portrait Sketch" class="avatar-image">
-                    </div>
+                <!-- Rotating circular Chili-Express style award stamp seal -->
+                <a href="#work" class="hero__seal" aria-label="ISRO BAH 2nd Prize and NASA Space Apps Regional 2nd Winner">
+                    <svg viewBox="0 0 160 160" class="hero__seal-svg" aria-hidden="true">
+                        <defs>
+                            <path id="sealPath" d="M 80,80 m -60,0 a 60,60 0 1,1 120,0 a 60,60 0 1,1 -120,0"/>
+                        </defs>
+                        <circle cx="80" cy="80" r="76" fill="none" stroke="currentColor" stroke-width="1.5"/>
+                        <circle cx="80" cy="80" r="44" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="3 3"/>
+                        <text font-size="10.2" font-weight="600" letter-spacing="2.35">
+                            <textPath href="#sealPath">★ ISRO BAH 2ND PRIZE ★ NASA SPACE APPS 2ND</textPath>
+                        </text>
+                    </svg>
+                    <span class="hero__seal-core">AERO<br><small>'26</small></span>
+                </a>
+            </div>
+            <div class="hero__foot">
+                <p class="hero__lede">I build simulations to understand how things fly: orbits, nozzles, airfoils and the occasional planet.</p>
+                <div class="hero__cta">
+                    <a href="#work" class="btn btn--red">See my work</a>
+                    <a href="#labs" class="btn btn--ghost">Try the labs</a>
                 </div>
+            </div>
+            <div class="hero__telemetry" aria-label="Live telemetry">
+                <span class="telemetry__status"><span class="telemetry__dot"></span>OPEN FOR AEROSPACE &amp; RESEARCH COLLABORATIONS</span>
+                <span>BENGALURU, IN (12.97° N, 77.59° E) · <b id="live-blr-clock">IST --:--:--</b></span>
+                <span>PYTHON · JAVASCRIPT · AUTOCAD · OPENROCKET · ANSYS</span>
             </div>
         </section>
 
-        <!-- Directives (About) -->
-        <section id="about">
-            <div class="section-header">
-                <span class="section-num">01 // PHILOSOPHICAL PARAMETERS</span>
-                <h2 class="section-title">Core Directives</h2>
+        <!-- FULL-BLEED RED RIBBON TICKER -->
+        <div class="ticker" aria-hidden="true">
+            <div class="ticker__track">
+                <span>★ ISRO BHARATIYA ANTARIKSH HACKATHON — 2ND PRIZE WINNER</span>
+                <span>★ NASA SPACE APPS 2026 — REGIONAL 2ND WINNER</span>
+                <span>★ B.TECH AEROSPACE ENGINEERING · DSU BENGALURU</span>
+                <span>★ ORBITAL SGP4 · DE LAVAL NOZZLE · NACA WIND TUNNEL · CAD</span>
+                <span>★ ISRO BHARATIYA ANTARIKSH HACKATHON — 2ND PRIZE WINNER</span>
+                <span>★ NASA SPACE APPS 2026 — REGIONAL 2ND WINNER</span>
+                <span>★ B.TECH AEROSPACE ENGINEERING · DSU BENGALURU</span>
+                <span>★ ORBITAL SGP4 · DE LAVAL NOZZLE · NACA WIND TUNNEL · CAD</span>
             </div>
-            
-            <div class="about-grid">
-                <!-- Card 1 -->
-                <div class="bento-card">
-                    <div class="hud-corner hud-tl"></div>
-                    <div class="hud-corner hud-tr"></div>
-                    <div class="hud-corner hud-bl"></div>
-                    <div class="hud-corner hud-br"></div>
-                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
-                        <span class="card-num" style="margin: 0;">[ NODE_01 ]</span>
-                        <span class="telemetry-chip cyan"><i class="fa-solid fa-wind"></i> FLUID DYNAMICS</span>
-                    </div>
-                    <h3 class="card-title">Aerodynamics</h3>
-                    <p class="card-desc">Analyzing boundary layer flow, lift dynamics, and vortex configurations. Developing fluid visualizers to plot pressure matrices on cambered airfoil profiles.</p>
-                </div>
-                
-                <!-- Card 2 -->
-                <div class="bento-card">
-                    <div class="hud-corner hud-tl"></div>
-                    <div class="hud-corner hud-tr"></div>
-                    <div class="hud-corner hud-bl"></div>
-                    <div class="hud-corner hud-br"></div>
-                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
-                        <span class="card-num" style="margin: 0;">[ NODE_02 ]</span>
-                        <span class="telemetry-chip"><i class="fa-solid fa-rocket"></i> ORBITAL MECHANICS</span>
-                    </div>
-                    <h3 class="card-title">Kinetics & Trajectory</h3>
-                    <p class="card-desc">Simulating flight equations. Solving ODEs inside Python solvers to chart altitude path vectors, thrust curves, and gravity-drag apogee metrics.</p>
-                </div>
-                
-                <!-- Card 3 -->
-                <div class="bento-card">
-                    <div class="hud-corner hud-tl"></div>
-                    <div class="hud-corner hud-tr"></div>
-                    <div class="hud-corner hud-bl"></div>
-                    <div class="hud-corner hud-br"></div>
-                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
-                        <span class="card-num" style="margin: 0;">[ NODE_03 ]</span>
-                        <span class="telemetry-chip"><i class="fa-solid fa-compass-drafting"></i> SOLIDWORKS CAD</span>
-                    </div>
-                    <h3 class="card-title">CAD & Structures</h3>
-                    <p class="card-desc">Modeling structural components inside SolidWorks and AutoCAD. Stress-testing drag matrices on modular nose cones and student rocketry club designs.</p>
-                </div>
-            </div>
-        </section>
-
-        <!-- Syntactic Matrix (Skills) -->
-        <section id="skills">
-            <div class="section-header">
-                <span class="section-num">02 // MATHEMATICAL INDEX</span>
-                <h2 class="section-title">Syntactic Matrix</h2>
-            </div>
-            
-            <div class="skills-grid">
-                <!-- Category 1 -->
-                <div class="skill-category">
-                    <h3 class="skill-cat-title"><i class="fa-solid fa-code"></i> Code & Analysis</h3>
-                    <div class="skills-list">
-                        <div class="skill-item">
-                            <div class="skill-info"><span class="skill-name">Python (NumPy / SciPy)</span><span class="skill-percentage">90%</span></div>
-                            <div class="skill-track"><div class="skill-progress" data-progress="90%"></div></div>
-                        </div>
-                        <div class="skill-item">
-                            <div class="skill-info"><span class="skill-name">MATLAB / Numerical Solvers</span><span class="skill-percentage">75%</span></div>
-                            <div class="skill-track"><div class="skill-progress" data-progress="75%"></div></div>
-                        </div>
-                        <div class="skill-item">
-                            <div class="skill-info"><span class="skill-name">VBA / Excel Engineering sheets</span><span class="skill-percentage">85%</span></div>
-                            <div class="skill-track"><div class="skill-progress" data-progress="85%"></div></div>
-                        </div>
-                    </div>
-                </div>
-                
-                <!-- Category 2 -->
-                <div class="skill-category">
-                    <h3 class="skill-cat-title"><i class="fa-solid fa-drafting-compass"></i> CAD & Schematics</h3>
-                    <div class="skills-list">
-                        <div class="skill-item">
-                            <div class="skill-info"><span class="skill-name">SolidWorks Drafting</span><span class="skill-percentage">80%</span></div>
-                            <div class="skill-track"><div class="skill-progress" data-progress="80%"></div></div>
-                        </div>
-                        <div class="skill-item">
-                            <div class="skill-info"><span class="skill-name">AutoCAD Technical drawing</span><span class="skill-percentage">85%</span></div>
-                            <div class="skill-track"><div class="skill-progress" data-progress="85%"></div></div>
-                        </div>
-                        <div class="skill-item">
-                            <div class="skill-info"><span class="skill-name">Intro CFD (Ansys Student)</span><span class="skill-percentage">60%</span></div>
-                            <div class="skill-track"><div class="skill-progress" data-progress="60%"></div></div>
-                        </div>
-                    </div>
-                </div>
-                
-                <!-- Category 3 -->
-                <div class="skill-category">
-                    <h3 class="skill-cat-title"><i class="fa-solid fa-shapes"></i> Academic Core</h3>
-                    <div class="skills-list">
-                        <div class="skill-item">
-                            <div class="skill-info"><span class="skill-name">Calculus & ODEs</span><span class="skill-percentage">92%</span></div>
-                            <div class="skill-track"><div class="skill-progress" data-progress="92%"></div></div>
-                        </div>
-                        <div class="skill-item">
-                            <div class="skill-info"><span class="skill-name">Engineering Graphics</span><span class="skill-percentage">88%</span></div>
-                            <div class="skill-track"><div class="skill-progress" data-progress="88%"></div></div>
-                        </div>
-                        <div class="skill-item">
-                            <div class="skill-info"><span class="skill-name">Statics & Force Vector mechanics</span><span class="skill-percentage">85%</span></div>
-                            <div class="skill-track"><div class="skill-progress" data-progress="85%"></div></div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Wind Tunnel Visualizer Sandbox Section -->
-        <section id="wind-tunnel">
-            <div class="section-header">
-                <span class="section-num">03 // AERODYNAMIC LAB</span>
-                <h2 class="section-title">NACA Airfoil Wind Tunnel</h2>
-            </div>
-            
-            <div class="blueprint-card" style="padding: 3rem;">
-                <div style="margin-bottom: 2.5rem;">
-                    <p style="color: var(--pencil-grey); max-width: 800px; font-size: 1.05rem;">
-                        <strong>Procedural Wing Stall Visualizer:</strong> Drag the sliders below to calibrate the Angle of Attack (&alpha;) and Wind Velocity (V) inside the chamber. Watch stream particles bend to generate lift, and observe flow separation (aerodynamic stall) above 18 degrees.
-                    </p>
-                </div>
-                
-                <div class="lab-container">
-                    <!-- Controls panel -->
-                    <div class="lab-panel-controls">
-                        <div class="lab-control-card" style="background: var(--bg-paper); border: var(--border-pencil); padding: 1.5rem; border-radius: 4px;">
-                            <h3 class="lab-card-title">Wind Tunnel Controls</h3>
-                            
-                            <div class="control-wrapper" style="margin-bottom: 1.5rem;">
-                                <div class="control-label">
-                                    <span>Airfoil Profile Model</span>
-                                </div>
-                                <select class="blueprint-input" id="control-profile" style="padding: 0.5rem; font-family: var(--font-mono); cursor: pointer;">
-                                    <option value="naca4412">NACA 4412 (Cambered Wing)</option>
-                                    <option value="naca2412">NACA 2412 (Moderate Camber)</option>
-                                    <option value="naca0012">NACA 0012 (Symmetric Wing)</option>
-                                </select>
-                            </div>
-
-                            <div class="control-wrapper">
-                                <div class="control-label">
-                                    <span>Angle of Attack (&alpha;)</span>
-                                    <span id="aoa-val">4.0°</span>
-                                </div>
-                                <input type="range" class="slider-blueprint" id="control-aoa" min="-10" max="25" step="1" value="4">
-                            </div>
-                            
-                            <div class="control-wrapper">
-                                <div class="control-label">
-                                    <span>Wind Velocity (V)</span>
-                                    <span id="velocity-val">30 m/s</span>
-                                </div>
-                                <input type="range" class="slider-blueprint" id="control-velocity" min="10" max="60" step="2" value="30">
-                            </div>
-                        </div>
-                        
-                        <div class="blueprint-metrics-readout">
-                            <div class="metric-readout-item">
-                                <div class="readout-label">Lift Coefficient (C<sub>L</sub>)</div>
-                                <div class="readout-val" id="val-cl">0.44</div>
-                            </div>
-                            <div class="metric-readout-item">
-                                <div class="readout-label">Drag Coefficient (C<sub>D</sub>)</div>
-                                <div class="readout-val" id="val-cd">0.024</div>
-                            </div>
-                        </div>
-                        
-                        <div class="lab-actions">
-                            <button class="btn btn-primary" id="btn-tunnel-reset"><i class="fa-solid fa-rotate-left"></i> Reset Tunnel</button>
-                            <button class="btn btn-secondary" id="btn-tunnel-snapshot"><i class="fa-solid fa-camera"></i> Snapshot CFD</button>
-                        </div>
-                    </div>
-                    
-                    <!-- Visual Chamber -->
-                    <div class="lab-panel-visuals">
-                        <!-- Vector Chamber -->
-                        <div class="visual-canvas-card bento-card">
-                            <div class="hud-corner hud-tl"></div>
-                            <div class="hud-corner hud-tr"></div>
-                            <div class="hud-corner hud-bl"></div>
-                            <div class="hud-corner hud-br"></div>
-                            <div class="visual-header" style="display: flex; justify-content: space-between; align-items: center;">
-                                <span><i class="fa-solid fa-wind"></i> Streamline Vector Chamber</span>
-                                <div style="display: flex; gap: 8px; align-items: center;">
-                                    <span class="telemetry-chip stall-warning" id="stall-warning-badge" style="display: none;"><i class="fa-solid fa-triangle-exclamation"></i> STALL DETECTED (&gt;18°)</span>
-                                    <span class="canvas-live-badge" id="tunnel-status">LIFT GENERATED</span>
-                                </div>
-                            </div>
-                            <canvas id="wind-tunnel-canvas"></canvas>
-
-                            <!-- Aero Telemetry HUD Bar -->
-                            <div class="aero-hud-bar">
-                                <div class="aero-hud-metric">
-                                    <span class="aero-hud-label">Aerodynamic Ratio</span>
-                                    <span class="aero-hud-value" id="hud-ld-ratio">18.3 L/D</span>
-                                </div>
-                                <div class="aero-hud-metric">
-                                    <span class="aero-hud-label">Boundary Layer</span>
-                                    <span class="aero-hud-value" id="hud-boundary-flow" style="color: var(--aero-cyan);">LAMINAR</span>
-                                </div>
-                                <div class="aero-hud-metric">
-                                    <span class="aero-hud-label">Dyn Pressure (q)</span>
-                                    <span class="aero-hud-value" id="hud-dyn-q">551 Pa</span>
-                                </div>
-                                <div class="aero-hud-metric">
-                                    <span class="aero-hud-label">Reynolds (Re)</span>
-                                    <span class="aero-hud-value" id="hud-reynolds">2.05 &times; 10<sup>5</sup></span>
-                                </div>
-                            </div>
-                        </div>
-                        <!-- Polar Performance Curve Graph -->
-                        <div class="visual-canvas-card">
-                            <div class="visual-header">
-                                <span><i class="fa-solid fa-chart-line"></i> Lift Polar Curve [C<sub>L</sub> vs &alpha;]</span>
-                                <span class="canvas-live-badge" style="color: var(--pencil-light);">POLAR PLOT</span>
-                            </div>
-                            <canvas id="airfoil-polar-canvas"></canvas>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Conceptual Orbit (3D Word Merger) Section -->
-        <section id="word-merger">
-            <div class="section-header">
-                <span class="section-num">04 // KINETIC CONFLUX</span>
-                <h2 class="section-title">3D Conceptual Orbit</h2>
-            </div>
-            
-            <div class="blueprint-card" style="padding: 3rem;">
-                <div style="margin-bottom: 2.5rem;">
-                    <p style="color: var(--pencil-grey); max-width: 800px; font-size: 1.05rem;">
-                        <strong>Interactive 3D Merging Vector:</strong> Hover your cursor over the 3D canvas below to attract and merge floating aerospace concepts into the core identity. Move the cursor away to disperse them back into orbital trajectory.
-                    </p>
-                </div>
-                
-                <div class="lab-container">
-                    <!-- Controls panel -->
-                    <div class="lab-panel-controls">
-                        <div class="lab-control-card" style="background: var(--bg-paper); border: var(--border-pencil); padding: 1.5rem; border-radius: 4px;">
-                            <h3 class="lab-card-title">Orbits Parameters</h3>
-                            <p style="font-size: 0.85rem; color: var(--pencil-grey); margin-bottom: 1.5rem; line-height: 1.6;">
-                                Particles represent core fields of study (Aerodynamics, Propulsion, CAD, Rocketry, Orbits) rotating across Z-depth layers.
-                            </p>
-                            <div class="control-wrapper">
-                                <div class="control-label">
-                                    <span>Orbit Speed</span>
-                                    <span id="orbit-speed-val">1.0x</span>
-                                </div>
-                                <input type="range" class="slider-blueprint" id="control-orbit-speed" min="0.2" max="3.0" step="0.1" value="1.0">
-                            </div>
-                        </div>
-                        <div class="lab-actions">
-                            <button class="btn btn-primary" id="btn-merge-action" style="width: 100%;"><i class="fa-solid fa-compress"></i> Trigger Merge</button>
-                        </div>
-                    </div>
-                    
-                    <!-- Visual Chamber -->
-                    <div class="lab-panel-visuals" style="grid-template-columns: 1fr;">
-                        <div class="visual-canvas-card">
-                            <div class="visual-header">
-                                <span><i class="fa-solid fa-circle-nodes"></i> 3D Particle Word Cloud</span>
-                                <span class="canvas-live-badge" id="merger-status">ORBITING ACTIVE</span>
-                            </div>
-                            <canvas id="word-merger-canvas"></canvas>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- CAD Sketchpad (Geometric Draft Board) Section -->
-        <section id="cad-sketchpad">
-            <div class="section-header">
-                <span class="section-num">05 // GEOMETRIC PLAYGROUND</span>
-                <h2 class="section-title">CAD Draft Sketchpad</h2>
-            </div>
-            
-            <div class="blueprint-card" style="padding: 3rem;">
-                <div style="margin-bottom: 2.5rem;">
-                    <p style="color: var(--pencil-grey); max-width: 800px; font-size: 1.05rem;">
-                        <strong>Geometric CAD Draft Board:</strong> Click and drag on the graph paper drafting sheet below to sketch custom vector lines or circles. The canvas dynamically calculates and displays CAD dimension vectors (lengths, angles, radiuses) in real time!
-                    </p>
-                </div>
-                
-                <div class="lab-container">
-                    <!-- Controls panel -->
-                    <div class="lab-panel-controls">
-                        <div class="lab-control-card" style="background: var(--bg-paper); border: var(--border-pencil); padding: 1.5rem; border-radius: 4px;">
-                            <h3 class="lab-card-title">Drafting Tools</h3>
-                            
-                            <div class="control-wrapper" style="margin-bottom: 1.5rem;">
-                                <div class="control-label">
-                                    <span>Active Tool</span>
-                                </div>
-                                <select class="blueprint-input" id="control-sketchpad-tool" style="padding: 0.5rem; font-family: var(--font-mono); cursor: pointer;">
-                                    <option value="line">Line Drafting Tool</option>
-                                    <option value="circle">Circle Drafting Tool</option>
-                                </select>
-                            </div>
-
-                            <p style="font-size: 0.82rem; color: var(--pencil-grey); line-height: 1.5; margin-bottom: 0.5rem;">
-                                <strong>Shortcut:</strong> Hold Shift while dragging a line to snap it to perfect 15-degree increments.
-                            </p>
-                        </div>
-                        
-                        <div class="lab-actions">
-                            <button class="btn btn-primary" id="btn-sketchpad-clear" style="width: 100%;"><i class="fa-solid fa-eraser"></i> Clear Sheet</button>
-                        </div>
-                    </div>
-                    
-                    <!-- Visual Chamber -->
-                    <div class="lab-panel-visuals" style="grid-template-columns: 1fr;">
-                        <div class="visual-canvas-card">
-                            <div class="visual-header">
-                                <span><i class="fa-solid fa-drafting-compass"></i> Interactive Drawing Sheet</span>
-                                <span class="canvas-live-badge" id="sketchpad-status">READY FOR CAD</span>
-                            </div>
-                            <canvas id="cad-sketchpad-canvas"></canvas>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Modules (Projects) -->
-        <section id="projects">
-            <div class="section-header">
-                <span class="section-num">04 // SELECTED ARTIFACTS</span>
-                <h2 class="section-title">Selected Modules</h2>
-            </div>
-            
-            <div class="filter-container">
-                <button class="filter-button active" data-filter="all">All Modules</button>
-                <button class="filter-button" data-filter="isro"><i class="fa-solid fa-trophy" style="color: #ff9933;"></i> ISRO Winner</button>
-                <button class="filter-button" data-filter="math">Math &amp; Trajectory</button>
-                <button class="filter-button" data-filter="cad">CAD Drafts</button>
-            </div>
-            
-            <div class="projects-grid">
-
-                <!-- FLAGSHIP ISRO HACKATHON WINNER: VYOM -->
-                <div class="project-card featured" data-category="math isro">
-                    <div class="featured-bento-inner">
-                        <div class="hud-corner hud-tl"></div>
-                        <div class="hud-corner hud-tr"></div>
-                        <div class="hud-corner hud-bl"></div>
-                        <div class="hud-corner hud-br"></div>
-                        
-                        <div class="project-media" style="margin-bottom: 0; position: relative; border-radius: var(--radius-sm); overflow: hidden;">
-                            <img src="assets/project_vyom.jpg" alt="VYOM Real-Time 3D Space Debris Radar" class="project-img" style="height: 100%; min-height: 280px; object-fit: cover;">
-                            <div style="position: absolute; bottom: 12px; left: 12px; display: flex; gap: 6px; flex-wrap: wrap;">
-                                <span class="telemetry-chip cyan"><i class="fa-solid fa-satellite"></i> 37,399 OBJECTS</span>
-                                <span class="telemetry-chip saffron"><i class="fa-solid fa-shield-halved"></i> DEFCON 2 SHIELD</span>
-                            </div>
-                        </div>
-
-                        <div style="display: flex; flex-direction: column; justify-content: space-between;">
-                            <div>
-                                <div class="winner-badge">
-                                    <i class="fa-solid fa-trophy"></i> 2ND PRIZE WINNER &bull; ISRO BHARATIYA ANTARIKSH HACKATHON (BAH)
-                                </div>
-                                <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 8px;">
-                                    <span class="telemetry-chip" style="font-weight: 700;">DAYANANDA SAGAR UNIVERSITY (DSU)</span>
-                                </div>
-                                <h3 class="project-title" style="font-size: 1.65rem; margin-bottom: 0.75rem; color: var(--pencil-graphite);">
-                                    VYOM — 3D Space Debris Radar &amp; Threat Intelligence
-                                </h3>
-                                <p class="project-desc" style="font-size: 0.95rem; line-height: 1.6; color: var(--pencil-grey); margin-bottom: 1.25rem;">
-                                    Won <strong>2nd Prize from ISRO</strong> at the <strong>Bharatiya Antariksh Hackathon (BAH)</strong> representing Dayananda Sagar University (DSU). Built a real-time 3D Space Situational Awareness radar tracking debris swarms, computing Keep-Out Volume station shields for ISS &amp; Tiangong, and modeling 20-year atmospheric decay trajectory predictions using Three.js and Keplerian physics.
-                                </p>
-                                <div class="project-tags" style="margin-bottom: 1.5rem;">
-                                    <span class="project-tag tag-accent"><i class="fa-solid fa-award"></i> ISRO Awarded</span>
-                                    <span class="project-tag">Three.js WebGL</span>
-                                    <span class="project-tag">Space Debris Tracking</span>
-                                    <span class="project-tag">Orbital Mechanics</span>
-                                    <span class="project-tag">LEO / MEO / GEO</span>
-                                </div>
-                            </div>
-
-                            <div class="project-footer" style="padding-top: 1rem; border-top: 1px dashed rgba(0, 91, 197, 0.2);">
-                                <button class="project-link-spec" onclick="openProjectModal('vyom-details')">Read Mission Spec <i class="fa-solid fa-arrow-right"></i></button>
-                                <div class="project-external-links" style="display: flex; gap: 12px; align-items: center;">
-                                    <span class="telemetry-chip saffron"><i class="fa-solid fa-flag"></i> ISRO &bull; DSU</span>
-                                    <a href="https://github.com/dhrgupta096/portfolio" target="_blank" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                
-                <!-- Project 1 -->
-                <div class="project-card" data-category="math">
-                    <div class="blueprint-card" style="padding: 1.5rem; height: 100%; display: flex; flex-direction: column;">
-                        <div class="project-media">
-                            <img src="assets/project_mlops.png" alt="Ares-V 3D Staged Rocket Simulation" class="project-img">
-                        </div>
-                        <div class="project-tags">
-                            <span class="project-tag tag-accent">Three.js</span>
-                            <span class="project-tag">Propulsion</span>
-                            <span class="project-tag">Orbital Staging</span>
-                        </div>
-                        <h3 class="project-title">Ares-V 3D Staged Rocket Simulator</h3>
-                        <p class="project-desc">Engineered an interactive 3D multi-stage rocket launch simulator in WebGL. Models variable-mass Tsiolkovsky thrust depletion, atmospheric density decay \(\rho(h)\), aerodynamic dynamic pressure (\(Q_{max}\)), and orbital insertion.</p>
-                        <div class="project-footer">
-                            <button class="project-link-spec" onclick="openProjectModal('ares-v-details')">Read Spec <i class="fa-solid fa-arrow-right"></i></button>
-                            <div class="project-external-links">
-                                <a href="https://github.com/dhrgupta096/portfolio" target="_blank" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Project 2 -->
-                <div class="project-card" data-category="math">
-                    <div class="blueprint-card" style="padding: 1.5rem; height: 100%; display: flex; flex-direction: column;">
-                        <div class="project-media">
-                            <img src="assets/project_llm.png" alt="Trajectory Graph" class="project-img">
-                        </div>
-                        <div class="project-tags">
-                            <span class="project-tag tag-accent">Python</span>
-                            <span class="project-tag">SciPy</span>
-                            <span class="project-tag">ODE Solver</span>
-                        </div>
-                        <h3 class="project-title">Rocket Trajectory Solver</h3>
-                        <p class="project-desc">Programmed an introductory trajectory solver using Python Runge-Kutta ODE solvers. Simulates water rocket ascent profile, accounting for drag coefficients and liquid exhaust mass depletion.</p>
-                        <div class="project-footer">
-                            <button class="project-link-spec" onclick="openProjectModal('trajectory-details')">Read Spec <i class="fa-solid fa-arrow-right"></i></button>
-                            <div class="project-external-links">
-                                <a href="https://github.com/dhrgupta096/portfolio" target="_blank" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                
-                <!-- Project 3 -->
-                <div class="project-card" data-category="math">
-                    <div class="blueprint-card" style="padding: 1.5rem; height: 100%; display: flex; flex-direction: column;">
-                        <div class="project-media">
-                            <img src="assets/project_forecast.png" alt="CFD Graph" class="project-img">
-                        </div>
-                        <div class="project-tags">
-                            <span class="project-tag tag-accent">Python</span>
-                            <span class="project-tag">NumPy</span>
-                            <span class="project-tag">Boundary Grid</span>
-                        </div>
-                        <h3 class="project-title">NACA Airfoil Pressure Visualizer</h3>
-                        <p class="project-desc">Built a script plotting pressure distributions around symmetric NACA wing profiles under boundary velocity conditions. Uses numeric gradients to chart velocity vectors.</p>
-                        <div class="project-footer">
-                            <button class="project-link-spec" onclick="openProjectModal('pressure-details')">Read Spec <i class="fa-solid fa-arrow-right"></i></button>
-                            <div class="project-external-links">
-                                <a href="https://github.com/dhrgupta096/portfolio" target="_blank" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Project 4 -->
-                <div class="project-card" data-category="cad">
-                    <div class="blueprint-card" style="padding: 1.5rem; height: 100%; display: flex; flex-direction: column;">
-                        <div class="project-media">
-                            <img src="assets/project_vision.png" alt="SolidWorks Drawing" class="project-img">
-                        </div>
-                        <div class="project-tags">
-                            <span class="project-tag tag-accent">SolidWorks</span>
-                            <span class="project-tag">CAD</span>
-                            <span class="project-tag">Airframe</span>
-                        </div>
-                        <h3 class="project-title">Nose Cone CAD Assembly</h3>
-                        <p class="project-desc">Designed a custom parabolic nose cone model for collegiate rocketry design teams using SolidWorks. Stress-tested surface coordinates to verify structural limits.</p>
-                        <div class="project-footer">
-                            <button class="project-link-spec" onclick="openProjectModal('nose-cone-details')">Read Spec <i class="fa-solid fa-arrow-right"></i></button>
-                            <div class="project-external-links">
-                                <a href="https://github.com/dhrgupta096/portfolio" target="_blank" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                
-            </div>
-        </section>
-
-        <!-- Experience Timeline Section -->
-        <section id="experience">
-            <div class="section-header">
-                <span class="section-num">05 // ACTIVITY SEQUENCE</span>
-                <h2 class="section-title">Timeline & Directives</h2>
-            </div>
-            
-            <div class="timeline">
-                <div class="timeline-track"></div>
-                
-                <!-- Item 0: Hackathon Win -->
-                <div class="timeline-node">
-                    <div class="timeline-checkpoint gold"></div>
-                    <div class="timeline-box-wrapper">
-                        <div class="bento-card" style="border: 1.5px solid rgba(255, 153, 51, 0.4); background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(255, 248, 240, 0.90));">
-                            <div class="hud-corner hud-tl"></div>
-                            <div class="hud-corner hud-tr"></div>
-                            <div class="hud-corner hud-bl"></div>
-                            <div class="hud-corner hud-br"></div>
-                            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
-                                <span class="winner-badge" style="margin-bottom: 0;"><i class="fa-solid fa-trophy"></i> 2ND PRIZE WINNER</span>
-                                <span class="telemetry-chip saffron">ISRO &bull; BAH</span>
-                            </div>
-                            <div class="timeline-header-block">
-                                <h3 style="color: var(--pencil-graphite);">Bharatiya Antariksh Hackathon (BAH)</h3>
-                                <h4 style="color: #c2410c;">Indian Space Research Organisation (ISRO) &bull; DSU</h4>
-                            </div>
-                            <p class="timeline-body-text">Represented Dayananda Sagar University (DSU) and secured <strong>2nd Prize</strong> nationally from ISRO in the Bharatiya Antariksh Hackathon (BAH). Designed and implemented <strong>VYOM</strong>, a real-time 3D Space Situational Awareness and orbital collision threat intelligence platform.</p>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Item 1 -->
-                <div class="timeline-node">
-                    <div class="timeline-checkpoint"></div>
-                    <div class="timeline-box-wrapper">
-                        <div class="blueprint-card">
-                            <span class="timeline-date">2026 — PRESENT</span>
-                            <div class="timeline-header-block">
-                                <h3>Aerospace Engineering Undergraduate</h3>
-                                <h4>Dayananda Sagar University (DSU)</h4>
-                            </div>
-                            <p class="timeline-body-text">Pursuing B.Tech in Aerospace Engineering. Core academic and practical focus on Aerodynamics, Flight Mechanics, Computational Fluid Dynamics, and Propulsion Physics. Active member of collegiate rocketry and design initiatives.</p>
-                        </div>
-                    </div>
-                </div>
-                
-                <!-- Item 2 -->
-                <div class="timeline-node">
-                    <div class="timeline-checkpoint"></div>
-                    <div class="timeline-box-wrapper">
-                        <div class="blueprint-card">
-                            <span class="timeline-date">SIMULATION MILESTONE</span>
-                            <div class="timeline-header-block">
-                                <h3>3D Propulsion & Trajectory Solvers</h3>
-                                <h4>Computational Aerodynamics Lab</h4>
-                            </div>
-                            <p class="timeline-body-text">Architected real-time flight simulation engines including the Ares-V 3D Staged Rocket propulsion model, Keplerian constellation orbital propagator, and the procedural NACA Airfoil Wind Tunnel simulator.</p>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Item 3 -->
-                <div class="timeline-node">
-                    <div class="timeline-checkpoint"></div>
-                    <div class="timeline-box-wrapper">
-                        <div class="blueprint-card">
-                            <span class="timeline-date">CAD / MECHANICAL DESIGN</span>
-                            <div class="timeline-header-block">
-                                <h3>Aerodynamic Systems & Airframe CAD</h3>
-                                <h4>SolidWorks & Technical Drafting</h4>
-                            </div>
-                            <p class="timeline-body-text">Engineered Haack-series low-drag parabolic nose cone assemblies and internal avionics bulkheads in SolidWorks and AutoCAD. Stress-tested geometric surfaces and 3D printed precision component fits.</p>
-                        </div>
-                    </div>
-                </div>
-                
-            </div>
-        </section>
-
-        <!-- Blueprint Contact Section -->
-        <section id="contact">
-            <div class="section-header">
-                <span class="section-num">06 // SHEET TITLE BLOCK</span>
-                <h2 class="section-title">Establish Uplink</h2>
-            </div>
-            
-            <div class="contact-grid">
-                <div class="blueprint-info">
-                    <p class="blueprint-desc">
-                        Establish communication. Input sender data variables directly inside the engineering title block sheet, or use the listed direct connections.
-                    </p>
-                    
-                    <div class="blueprint-link-card">
-                        <div class="blueprint-icon"><i class="fa-solid fa-envelope"></i></div>
-                        <div>
-                            <div class="blueprint-link-label">Direct Mailbox</div>
-                            <a href="mailto:dhr.gupta096@gmail.com" class="blueprint-link-val">dhr.gupta096@gmail.com</a>
-                        </div>
-                    </div>
-
-                    <div class="blueprint-link-card">
-                        <div class="blueprint-icon"><i class="fa-brands fa-github"></i></div>
-                        <div>
-                            <div class="blueprint-link-label">GitHub Grid</div>
-                            <a href="https://github.com/dhrgupta096" target="_blank" class="blueprint-link-val">github.com/dhrgupta096</a>
-                        </div>
-                    </div>
-                    
-                    <div class="blueprint-link-card">
-                        <div class="blueprint-icon"><i class="fa-brands fa-linkedin-in"></i></div>
-                        <div>
-                            <div class="blueprint-link-label">LinkedIn Grid</div>
-                            <a href="https://www.linkedin.com/in/dhruv-gupta-3b6589429" target="_blank" class="blueprint-link-val">linkedin.com/in/dhruv-gupta-3b6589429</a>
-                        </div>
-                    </div>
-                </div>
-                
-                <!-- Schematic Form Title Block Panel -->
-                <div class="blueprint-panel">
-                    <div class="blueprint-header-block">
-                        <div class="title-block-cell">
-                            <span class="cell-lbl">Project Title</span>
-                            <span class="cell-val accent">AEROSPACE_TELEMETRY_UPLINK</span>
-                        </div>
-                        <div class="title-block-cell">
-                            <span class="cell-lbl">Drawn By</span>
-                            <span class="cell-val">D. GUPTA</span>
-                        </div>
-                        <div class="title-block-cell">
-                            <span class="cell-lbl">Sheet No</span>
-                            <span class="cell-val">1 OF 1</span>
-                        </div>
-                    </div>
-                    <div class="blueprint-header-block" style="border-bottom: 2px solid var(--pencil-graphite);">
-                        <div class="title-block-cell">
-                            <span class="cell-lbl">Drawing Scale</span>
-                            <span class="cell-val">Procedural</span>
-                        </div>
-                        <div class="title-block-cell">
-                            <span class="cell-lbl">Date</span>
-                            <span class="cell-val">2026-08-01</span>
-                        </div>
-                        <div class="title-block-cell">
-                            <span class="cell-lbl">Coordinates</span>
-                            <span class="cell-val" id="blueprint-coords">X: 0.0% / Y: 0.0%</span>
-                        </div>
-                    </div>
-                    
-                    <form id="blueprint-form" onsubmit="handleBlueprintSubmit(event)" class="blueprint-form-body">
-                        <div class="blueprint-field-group">
-                            <label for="form-name">Sender Entity (Name)</label>
-                            <input type="text" class="blueprint-input" id="form-name" placeholder="E.g. Captain Mitchell" required>
-                        </div>
-                        <div class="blueprint-field-group">
-                            <label for="form-email">Sender Comm Node (Email)</label>
-                            <input type="email" class="blueprint-input" id="form-email" placeholder="E.g. email@address.com" required>
-                        </div>
-                        <div class="blueprint-field-group">
-                            <label for="form-message">Message Payload (Text)</label>
-                            <textarea class="blueprint-input" id="form-message" placeholder="Message content..." required></textarea>
-                        </div>
-                        
-                        <button type="submit" class="blueprint-btn-submit">
-                            COMPILE & TRANSMIT
-                        </button>
-                    </form>
-                    
-                    <!-- Simulated status display log -->
-                    <div class="blueprint-status-log" id="blueprint-log">
-                        <div class="blueprint-log-line loading" id="log-loading">Opening communication node...</div>
-                        <div class="blueprint-log-line success" id="log-success" style="display:none;"></div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-    </div>
-
-    <!-- Footer -->
-    <footer class="footer">
-        <div class="container footer-layout">
-            <div class="footer-copyright">
-                &copy; 2026 Dhruv Gupta. Engineered through custom geometric blueprint math.
-            </div>
-            <ul class="footer-links-list">
-                <li><a href="#home" class="footer-link-item">Draft</a></li>
-                <li><a href="#about" class="footer-link-item">Directives</a></li>
-                <li><a href="#wind-tunnel" class="footer-link-item">Wind Tunnel</a></li>
-            </ul>
         </div>
+
+        <!-- STORY -->
+        <section class="story" id="story">
+            <hr class="rule">
+            <div class="split">
+                <div class="story__left" data-reveal>
+                    <figure class="story__photo">
+                        <div class="story__frame">
+                            <img src="assets/dhruv_photo.jpg" alt="Dhruv Gupta standing in front of an ornate carved doorway" width="1138" height="1600" loading="lazy">
+                            <span class="story__stamp">BATCH '29 // DSU</span>
+                        </div>
+                        <figcaption class="story__cap">
+                            <span>FIG 01 — DHRUV GUPTA</span>
+                            <span>12.97° N, 77.59° E // BLR</span>
+                        </figcaption>
+                    </figure>
+                    <dl class="facts">
+                        <div><dt>Degree</dt><dd>B.Tech Aerospace Engineering (Year 1)</dd></div>
+                        <div><dt>University</dt><dd>Dayananda Sagar University, Bengaluru</dd></div>
+                        <div><dt>Recognition</dt><dd>ISRO BAH 2nd Prize · NASA Space Apps 2nd</dd></div>
+                        <div><dt>Core Focus</dt><dd>Propulsion, Orbital Mechanics &amp; Simulators</dd></div>
+                    </dl>
+                </div>
+
+                <div class="story__text" data-reveal>
+                    <p class="eyebrow">01 — Story &amp; Field Dossier</p>
+                    <h2 class="h2">Equations on paper.<br>Physics in code<em>.</em></h2>
+                    <blockquote class="story__pull">
+                        “If I can't simulate an equation and break it with sliders, I don't really understand how it flies.”
+                    </blockquote>
+                    <p>I'm <strong>Dhruv Gupta</strong>, a first-year B.Tech Aerospace Engineering student at <strong>Dayananda Sagar University (DSU)</strong> in Bengaluru. Most people wait until final year to build real flight systems—I started in semester one.</p>
+                    <p>Whenever a concept clicks in lectures—whether it's quasi-1D de Laval nozzle expansion, SGP4 orbital conjunctions, or NACA thin-airfoil circulation—I open Python, JavaScript, AutoCAD or OpenRocket and turn the math into an interactive sandbox you can actually test.</p>
+
+                    <!-- Interactive Engineering Field Notepad -->
+                    <div class="notepad" aria-label="Interactive Engineering Field Notepad">
+                        <div class="notepad__bar">
+                            <span class="notepad__title"><span class="notepad__dot"></span>FIELD NOTEPAD // LAB SCRATCH</span>
+                            <div class="notepad__tabs" role="tablist" aria-label="Notepad pages">
+                                <button type="button" class="np-tab is-active" data-note="now">01 / NOW</button>
+                                <button type="button" class="np-tab" data-note="math">02 / FORMULAS</button>
+                                <button type="button" class="np-tab" data-note="scratch">03 / SCRATCHPAD ✎</button>
+                            </div>
+                        </div>
+                        <div class="notepad__sheet">
+                            <textarea id="notepad-area" class="notepad__area" rows="6" spellcheck="false" aria-label="Engineering field notes"></textarea>
+                        </div>
+                        <div class="notepad__foot">
+                            <span id="notepad-meta">PAGE 01 · LIVE LAB LOG (EDITABLE — AUTO-SAVES IN BROWSER)</span>
+                            <button type="button" class="notepad__reset" id="notepad-reset">Reset note ↺</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- WORK -->
+        <section class="work" id="work">
+            <hr class="rule">
+            <div class="sec-head" data-reveal>
+                <p class="eyebrow">02 — Selected work</p>
+                <h2 class="h2">Things I've built.</h2>
+            </div>
+
+            <div class="cards">
+                <article class="card" data-reveal>
+                    <div class="card__media card__media--type" aria-hidden="true">
+                        <span class="card__idx">01 // ISRO BAH — 2ND PRIZE</span>
+                        <span class="card__name">VYOM.</span>
+                        <small>3D Space Debris Radar &amp; Conjunction Engine</small>
+                    </div>
+                    <div class="card__body">
+                        <div class="card__tags"><span class="tag tag--hot">2nd Prize · ISRO BAH</span><span class="tag">Team of 4</span></div>
+                        <h3 class="h3">VYOM — Space Debris Radar</h3>
+                        <p>A 3D space-debris tracking dashboard. Shows objects across LEO to GEO, keep-out zones around the ISS and Tiangong, and a collision time-slider. Built with Three.js and a Python orbital backend.</p>
+                        <details class="specs">
+                            <summary class="specs__btn">Technical specs &amp; team</summary>
+                            <dl class="specs__list">
+                                <div><dt>Award</dt><dd>2nd Prize — ISRO Bharatiya Antariksh Hackathon</dd></div>
+                                <div><dt>Physics</dt><dd>SGP4 propagation, 2D B-plane encounter &amp; 20-yr decay</dd></div>
+                                <div><dt>Stack</dt><dd>Three.js (WebGL), Python 3, CelesTrak / NOAA data</dd></div>
+                                <div><dt>Team (DSU)</dt><dd>Dhruv Gupta, Ayushi Jha, Dhanush J, Kamya</dd></div>
+                            </dl>
+                        </details>
+                        <div class="card__links">
+                            <a href="https://github.com/Dhrgupta096/vyom-orbital-safety-simulator" target="_blank" rel="noopener">GitHub ↗</a>
+                            <a href="https://dhrgupta096.github.io/vyom-orbital-safety-simulator/" target="_blank" rel="noopener">Live demo ↗</a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="card" data-reveal>
+                    <div class="card__media card__media--type card__media--ink" aria-hidden="true">
+                        <span class="card__idx">02 // NASA SPACE APPS 2026 — REGIONAL 2ND WINNER</span>
+                        <span class="card__name">MARS ATLAS.</span>
+                        <small>3D Martian Terrain &amp; EVA Survival Console</small>
+                    </div>
+                    <div class="card__body">
+                        <div class="card__tags"><span class="tag tag--hot">Regional 2nd Winner · NASA Space Apps 2026</span></div>
+                        <h3 class="h3">Mars Atlas</h3>
+                        <p>An interactive 3D Mars terrain and survival atlas. You can plan EVA routes over real NASA elevation data, track orbiters, and simulate dust storms. Built with React, CesiumJS and FastAPI.</p>
+                        <details class="specs">
+                            <summary class="specs__btn">Technical specs &amp; datasets</summary>
+                            <dl class="specs__list">
+                                <div><dt>Award</dt><dd>Regional 2nd Winner — 2026 NASA Space Apps Challenge</dd></div>
+                                <div><dt>Datasets</dt><dd>NASA MOLA elevation, THEMIS 100m IR, Odyssey GRS</dd></div>
+                                <div><dt>Algorithms</dt><dd>8-connected A* EVA routing, Tobler slope cost, Mars24 clock</dd></div>
+                                <div><dt>Stack</dt><dd>React, CesiumJS, Python FastAPI</dd></div>
+                            </dl>
+                        </details>
+                        <div class="card__links">
+                            <a href="https://github.com/Dhrgupta096/mars-atlas" target="_blank" rel="noopener">GitHub ↗</a>
+                            <a href="https://dhrgupta096.github.io/mars-atlas/" target="_blank" rel="noopener">Live demo ↗</a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="card" data-reveal>
+                    <div class="card__media card__media--type card__media--paper" aria-hidden="true">
+                        <span class="card__idx">03 // PROPULSION CONCEPT</span>
+                        <span class="card__name">MCVN-1.</span>
+                        <small>Magneto-Fluidic Virtual-Wall Rocket Nozzle</small>
+                    </div>
+                    <div class="card__body">
+                        <div class="card__tags"><span class="tag">Concept study</span><span class="tag">Propulsion</span></div>
+                        <h3 class="h3">MCVN-1 Rocket Nozzle</h3>
+                        <p>A concept nozzle design that adapts to altitude using a Coandă cooling film, micro-riblet walls and a magnetic "virtual skirt". Includes a simulator and presentation figures. Try a simplified version in Lab 02 below.</p>
+                        <details class="specs">
+                            <summary class="specs__btn">Technical specs &amp; physics</summary>
+                            <dl class="specs__list">
+                                <div><dt>Expansion</dt><dd>Adaptive ε = 16:1 (sea level) → 80:1 (vacuum MHD skirt)</dd></div>
+                                <div><dt>Wall cooling</dt><dd>2.5% tangential Coandă cool-gas injector + 120-μm riblets</dd></div>
+                                <div><dt>Containment</dt><dd>Lorentz magnetic pressure P_mag = B² / (2μ₀)</dd></div>
+                                <div><dt>Live solver</dt><dd>Quasi-1D isentropic area-Mach &amp; C_F solver in Lab 02</dd></div>
+                            </dl>
+                        </details>
+                        <div class="card__links">
+                            <a href="#labs" data-lab="nozzle">Open nozzle lab ↓</a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="card" data-reveal>
+                    <div class="card__media card__media--type" aria-hidden="true">
+                        <span class="card__idx">04 // 3D WEBGL · RAPIER PHYSICS · VEHICLE DYNAMICS</span>
+                        <span class="card__name">FORMULA DRIVE.</span>
+                        <small>Interactive 3D Formula 1 Model Kit, Customizer &amp; Driving Simulator</small>
+                    </div>
+                    <div class="card__body">
+                        <div class="card__tags"><span class="tag tag--hot">3D Physics Simulator</span><span class="tag">Three.js + Rapier WASM</span><span class="tag">Kit · Studio · Drive</span></div>
+                        <h3 class="h3">Formula Drive — 3D F1 Playground</h3>
+                        <p>An interactive 3D tabletop Formula 1 model kit, livery &amp; tire-compound customizer, and playable driving physics simulator. Switch between exploded blueprint Kit assembly, Studio inspection, and full WASD driving with drifting sparks, dynamic skid marks, multi-camera angles (Chase, Helmet, TV), and synthesized V8 engine audio.</p>
+                        <details class="specs">
+                            <summary class="specs__btn">Technical specs &amp; physics</summary>
+                            <dl class="specs__list">
+                                <div><dt>3 Modes</dt><dd>[Kit] Blueprint assembly · [Studio] Livery &amp; compound picker · [Drive] Track physics</dd></div>
+                                <div><dt>Physics</dt><dd>Rapier 3D WebAssembly rigid-body dynamics, drift slip &amp; particle emitters</dd></div>
+                                <div><dt>Telemetry</dt><dd>Live KM/H speedometer, RPM bar, gear indicator &amp; Web Audio V8 synthesizer</dd></div>
+                                <div><dt>Stack</dt><dd>Three.js (WebGL, ACES Filmic), Draco glTF, GSAP, Rapier.js</dd></div>
+                            </dl>
+                        </details>
+                        <div class="card__links">
+                            <a href="https://github.com/Dhrgupta096/Formula-drive" target="_blank" rel="noopener">GitHub ↗</a>
+                            <a href="https://dhrgupta096.github.io/Formula-drive/" target="_blank" rel="noopener">Play live simulator ↗</a>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- LABS -->
+        <section class="labs" id="labs">
+            <hr class="rule">
+            <div class="sec-head" data-reveal>
+                <p class="eyebrow">03 — Interactive labs</p>
+                <h2 class="h2">Play with the physics.</h2>
+            </div>
+
+            <div class="tabs" role="tablist" aria-label="Labs">
+                <button role="tab" class="tab" id="tab-tunnel" aria-controls="lab-tunnel" aria-selected="true" data-lab="tunnel">01 Wind tunnel</button>
+                <button role="tab" class="tab" id="tab-nozzle" aria-controls="lab-nozzle" aria-selected="false" data-lab="nozzle" tabindex="-1">02 Rocket nozzle</button>
+                <button role="tab" class="tab" id="tab-orbit" aria-controls="lab-orbit" aria-selected="false" data-lab="orbit" tabindex="-1">03 3D orbit</button>
+                <button role="tab" class="tab" id="tab-cad" aria-controls="lab-cad" aria-selected="false" data-lab="cad" tabindex="-1">04 CAD sketchpad</button>
+            </div>
+
+            <!-- 01 Wind tunnel -->
+            <div class="lab" role="tabpanel" id="lab-tunnel" aria-labelledby="tab-tunnel">
+                <aside class="lab__controls">
+                    <h3 class="lab__title">NACA airfoil</h3>
+                    <label class="ctl"><span>Profile</span>
+                        <select id="control-profile" class="input">
+                            <option value="naca4412">NACA 4412 (high camber)</option>
+                            <option value="naca2412">NACA 2412 (moderate camber)</option>
+                            <option value="naca0012">NACA 0012 (symmetric)</option>
+                        </select>
+                    </label>
+                    <label class="ctl"><span>Angle of attack <b id="aoa-val">+4.0°</b></span>
+                        <input type="range" id="control-aoa" min="-10" max="25" step="1" value="4">
+                    </label>
+                    <label class="ctl"><span>Airspeed <b id="velocity-val">30 m/s</b></span>
+                        <input type="range" id="control-velocity" min="10" max="60" step="2" value="30">
+                    </label>
+                    <div class="readouts">
+                        <div><small>C<sub>L</sub></small><b id="val-cl">0.44</b></div>
+                        <div><small>C<sub>D</sub></small><b id="val-cd">0.024</b></div>
+                    </div>
+                    <div class="lab__actions">
+                        <button class="btn btn--red btn--sm" id="btn-tunnel-reset" type="button">Reset</button>
+                        <button class="btn btn--ghost btn--sm" id="btn-tunnel-snapshot" type="button">Snapshot</button>
+                    </div>
+                </aside>
+                <div class="lab__stage">
+                    <div class="frame">
+                        <div class="frame__bar"><span>Streamlines</span><span><span class="pill pill--warn" id="stall-warning-badge" style="display:none">Stall &gt;18°</span> <span class="pill" id="tunnel-status">Lift generated</span></span></div>
+                        <canvas id="wind-tunnel-canvas"></canvas>
+                        <div class="hud">
+                            <div><small>L/D</small><b id="hud-ld-ratio">18.3</b></div>
+                            <div><small>Boundary layer</small><b id="hud-boundary-flow">Laminar</b></div>
+                            <div><small>Dynamic q</small><b id="hud-dyn-q">551 Pa</b></div>
+                            <div><small>Reynolds</small><b id="hud-reynolds">2.05 × 10<sup>5</sup></b></div>
+                        </div>
+                    </div>
+                    <div class="frame">
+                        <div class="frame__bar"><span>Lift polar C<sub>L</sub> vs α</span></div>
+                        <canvas id="airfoil-polar-canvas"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 02 Rocket nozzle -->
+            <div class="lab" role="tabpanel" id="lab-nozzle" aria-labelledby="tab-nozzle" hidden>
+                <aside class="lab__controls">
+                    <h3 class="lab__title">De Laval nozzle</h3>
+                    <p class="lab__note">Quasi-1D isentropic flow, γ = 1.2, chamber pressure 7 MPa. Change the altitude to see the plume go from over- to under-expanded.</p>
+                    <label class="ctl"><span>Expansion ratio ε <b id="nz-eps-val">16</b></span>
+                        <input type="range" id="nz-eps" min="2" max="80" step="1" value="16">
+                    </label>
+                    <label class="ctl"><span>Altitude <b id="nz-alt-val">0 km</b></span>
+                        <input type="range" id="nz-alt" min="0" max="60" step="1" value="0">
+                    </label>
+                    <div class="readouts">
+                        <div><small>Exit Mach</small><b id="nz-me">–</b></div>
+                        <div><small>p<sub>e</sub> / p<sub>a</sub></small><b id="nz-pr">–</b></div>
+                        <div><small>C<sub>F</sub></small><b id="nz-cf">–</b></div>
+                        <div><small>Regime</small><b id="nz-regime">–</b></div>
+                    </div>
+                </aside>
+                <div class="lab__stage">
+                    <div class="frame">
+                        <div class="frame__bar"><span>Mach number along the nozzle</span><span class="pill" id="nz-status">Ideal</span></div>
+                        <canvas id="nozzle-canvas"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 03 Orbit -->
+            <div class="lab" role="tabpanel" id="lab-orbit" aria-labelledby="tab-orbit" hidden>
+                <aside class="lab__controls">
+                    <h3 class="lab__title">Orbit parameters</h3>
+                    <p class="lab__note">Each particle is a field I study. They orbit on different depth layers — hit merge to pull them together.</p>
+                    <label class="ctl"><span>Orbit speed <b id="orbit-speed-val">1.0x</b></span>
+                        <input type="range" id="control-orbit-speed" min="0.2" max="3.0" step="0.1" value="1.0">
+                    </label>
+                    <div class="lab__actions">
+                        <button class="btn btn--red btn--sm" id="btn-merge-action" type="button">Trigger merge</button>
+                    </div>
+                </aside>
+                <div class="lab__stage">
+                    <div class="frame">
+                        <div class="frame__bar"><span>3D particle orbit</span><span class="pill" id="merger-status">Orbiting</span></div>
+                        <canvas id="word-merger-canvas"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 04 CAD -->
+            <div class="lab" role="tabpanel" id="lab-cad" aria-labelledby="tab-cad" hidden>
+                <aside class="lab__controls">
+                    <h3 class="lab__title">Drafting tools</h3>
+                    <label class="ctl"><span>Tool</span>
+                        <select id="control-sketchpad-tool" class="input">
+                            <option value="line">Line</option>
+                            <option value="circle">Circle</option>
+                        </select>
+                    </label>
+                    <p class="lab__note">Click and drag to draw. Lengths, angles and radii show up live. Hold <kbd>Shift</kbd> to snap lines to 15°.</p>
+                    <div class="lab__actions">
+                        <button class="btn btn--red btn--sm" id="btn-sketchpad-clear" type="button">Clear sheet</button>
+                    </div>
+                </aside>
+                <div class="lab__stage">
+                    <div class="frame">
+                        <div class="frame__bar"><span>Draft sheet</span><span class="pill" id="sketchpad-status">Ready</span></div>
+                        <canvas id="cad-sketchpad-canvas"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TOOLKIT -->
+        <section class="toolkit" id="toolkit">
+            <hr class="rule">
+            <div class="split split--even">
+                <div class="sec-head" data-reveal>
+                    <p class="eyebrow">04 — Toolkit</p>
+                    <h2 class="h2">What I work with.</h2>
+                </div>
+                <ul class="rows" data-reveal>
+                    <li class="row"><span class="row__n">01</span><b>Python</b><span>Physics solvers, orbital mechanics (SGP4), numerical simulations</span></li>
+                    <li class="row"><span class="row__n">02</span><b>JavaScript</b><span>Interactive web simulations, Canvas, Three.js</span></li>
+                    <li class="row"><span class="row__n">03</span><b>AutoCAD</b><span>2D engineering drafting</span></li>
+                    <li class="row"><span class="row__n">04</span><b>OpenRocket</b><span>Model rocket design &amp; flight simulation</span></li>
+                    <li class="row"><span class="row__n">05</span><b>Ansys</b><span>Simulation &amp; analysis</span></li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- MILESTONES -->
+        <section class="milestones">
+            <hr class="rule">
+            <div class="split split--even">
+                <div class="sec-head" data-reveal>
+                    <p class="eyebrow">05 — Milestones</p>
+                    <h2 class="h2">So far.</h2>
+                </div>
+                <ol class="steps" data-reveal>
+                    <li><span class="steps__n">01</span><div><b>2nd Prize — Bharatiya Antariksh Hackathon (ISRO)</b><p>VYOM, with Ayushi Jha, Dhanush J and Kamya, representing DSU.</p></div></li>
+                    <li><span class="steps__n">02</span><div><b>Regional 2nd Winner — NASA Space Apps Challenge 2026</b><p>Mars Atlas — Interplanetary Survival Guide: Martian Map.</p></div></li>
+                    <li><span class="steps__n">03</span><div><b>B.Tech Aerospace Engineering</b><p>Dayananda Sagar University, Bengaluru — 1st year.</p></div></li>
+                </ol>
+            </div>
+        </section>
+    </main>
+
+    <!-- CONTACT / FOOTER -->
+    <footer class="foot" id="contact">
+        <div class="foot__grid">
+            <div>
+                <p class="eyebrow eyebrow--paper">06 — Contact</p>
+                <h2 class="foot__title">Let's build<br>something.</h2>
+                <ul class="foot__links">
+                    <li><a href="mailto:dhr.gupta096@gmail.com">dhr.gupta096@gmail.com</a></li>
+                    <li><a href="https://github.com/Dhrgupta096" target="_blank" rel="noopener">GitHub ↗</a></li>
+                    <li><a href="https://www.linkedin.com/in/dhruv-gupta-3b6589429" target="_blank" rel="noopener">LinkedIn ↗</a></li>
+                </ul>
+            </div>
+            <form class="form" id="contact-form">
+                <label><span>Name</span><input class="input" name="name" required autocomplete="name"></label>
+                <label><span>Email</span><input class="input" type="email" name="email" required autocomplete="email"></label>
+                <label><span>Message</span><textarea class="input" name="message" rows="4" required></textarea></label>
+                <button class="btn btn--paper" type="submit">Send message</button>
+                <p class="form__status" id="form-status" role="status" aria-live="polite"></p>
+            </form>
+        </div>
+        <div class="foot__base"><span>© 2026 Dhruv Gupta</span><a href="#top">Back to top ↑</a></div>
     </footer>
 
-    <!-- Details Modal Backdrop -->
-    <div class="modal-backdrop" id="project-modal" onclick="closeProjectModalOnBackdrop(event)">
-        <div class="modal-window">
-            <button class="modal-close" onclick="closeProjectModal()" aria-label="Close modal"><i class="fa-solid fa-xmark"></i></button>
-            <div id="modal-project-data">
-                <!-- Loaded dynamically -->
-            </div>
-        </div>
-    </div>
-
-    <!-- Three.js WebGL2 + GLTF/Draco Loaders for 3D UAV & LiDAR Terrain -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/DRACOLoader.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
-
-    <!-- Script Application -->
-    <script src="app.js"></script>
+    <script src="main.js"></script>
+    <script src="nozzle.js"></script>
+    <script src="labs.js"></script>
 </body>
 </html>
